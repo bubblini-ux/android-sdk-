@@ -7,4 +7,4 @@
 | Device and app inventory | [Packages](PM.md), [users](USER.md), [properties](PROP.md), [grep](GREP.md), [sort](SORT.md) |
 | Platform | [Android](ANDROID.md), [architecture](ARCHITECTURE.md), [Android 12](ANDROID-12.md), [Android 16](ANDROID-16.md) |
 | OEM and carrier | [Motorola](MOTOROLA.md), [Cricket packages](COM.CRICKET.md), [Google packages](COM.GOOGLE.md), [Motorola packages](COM.MOTOROLA.md), [SIM](SIM.md), [eSIM](ESIM.md) |
-| Project | [History](HISTORY.md), [changelog](CHANGELOG.md), [roadmap](FUTURE.md), [code of conduct](CODE_OF_CONDUCT.md), [Codex](CODEX.md), [BYYBOU](BYYBOU.md) |
+| Project | [History](HISTORY.md), [changelog](CHANGELOG.md), [roadmap](FUTURE.md), [build and tests](BUILD.md), [code of conduct](CODE_OF_CONDUCT.md), [Codex](CODEX.md), [BYYBOU](BYYBOU.md) |

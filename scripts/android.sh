@@ -5,10 +5,15 @@ usage() {
 Usage:
   sh scripts/android.sh devices
   sh scripts/android.sh info
+  sh scripts/android.sh users
+  sh scripts/android.sh props [PATTERN]
+  sh scripts/android.sh apkpath PACKAGE
   sh scripts/android.sh packages [all|google|motorola|cricket] [USER_ID]
 
 Set ANDROID_SERIAL to select a device when multiple targets are connected.
 Packages uses the foreground Android user unless USER_ID is provided.
+props prints every system property, or only those matching PATTERN
+(case-insensitive). apkpath reports the APK paths for an installed PACKAGE.
 HELP
 }
 
@@ -33,6 +38,23 @@ case "$1" in
             printf "%s: " "$prop"
             getprop "$prop"
         done'
+        ;;
+    users)
+        [ "$#" -eq 1 ] || invalid_usage
+        adb shell pm list users
+        ;;
+    props)
+        [ "$#" -le 2 ] || invalid_usage
+        if [ "$#" -eq 2 ]; then
+            adb shell getprop |
+                awk -v pat="$2" 'BEGIN { pat = tolower(pat) } tolower($0) ~ pat'
+        else
+            adb shell getprop
+        fi
+        ;;
+    apkpath)
+        [ "$#" -eq 2 ] || invalid_usage
+        adb shell pm path "$2"
         ;;
     packages)
         [ "$#" -le 3 ] || invalid_usage

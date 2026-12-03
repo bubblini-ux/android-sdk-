@@ -9,3 +9,5 @@
 | `ro.build.version.security_patch` | Build-reported security patch level |
 
 Query an individual value with `adb shell getprop PROPERTY`. An empty line can indicate a missing property. Use the model and build together when recording an OEM-specific finding.
+
+The [repo helper](SHELL.md#shortcuts-from-the-repo) dumps every property with `sh scripts/android.sh props`, or filters to a case-insensitive pattern with `sh scripts/android.sh props version`.
